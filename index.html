@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robbie and Yulia's wedding in Bali</title>
+<meta name="claude:search" content="A wedding website for guests travelling to a destination wedding in Ubud, Bali. Guests read the schedule, where to stay, how to get there, entry and visa rules, dress code, kids info, things to do and an FAQ, and follow a link to RSVP. It looks like an illustrated poster of rice terraces and palms in deep jungle green with golden accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a14);
+--ink:light-dark(#18231c,#ecefe8);
+--soft:light-dark(#4b5a50,#b5c0b6);
+--jungle:#1d3a2b;
+--jungle2:light-dark(#eef3ee,#16271d);
+--gold:#e8b13a;
+--line:light-dark(#d9e0da,#2a3b30);
+--card:light-dark(#ffffff,#132219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,46px)}
+h3{font-size:22px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+p{max-width:68ch}
+
+/* nav */
+nav{background:var(--jungle);color:#fff;position:relative;z-index:5}
+@media(min-width:900px){nav{position:sticky;top:0}}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-block:6px}
+nav b{font-family:Marcellus,serif;font-weight:400;font-size:20px;margin-right:14px;white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;opacity:.9}
+nav a:hover,nav a:focus-visible{background:#ffffff1f;opacity:1}
+
+/* hero */
+.hero{background:var(--jungle);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-block:48px 0}
+.hero h1{font-size:clamp(44px,7vw,76px);margin-bottom:.25em}
+.hero .date{font-size:22px;color:var(--gold);font-weight:600;margin:0 0 6px}
+.hero .place{font-size:19px;margin:0 0 22px;opacity:.92}
+.hero svg{width:100%;height:auto;display:block}
+.cta{display:inline-block;background:var(--gold);color:#1d2a20;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:999px;margin:0 10px 10px 0}
+.cta.ghost{background:transparent;color:#fff;border:2px solid #ffffff80}
+.count{display:flex;gap:22px;margin:26px 0 40px;flex-wrap:wrap}
+.count div{font-size:14px;opacity:.85}
+.count strong{display:block;font-family:Marcellus,serif;font-size:38px;font-weight:400;color:var(--gold);line-height:1}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:32px}.hero svg{margin-top:-10px}}
+
+section{padding:64px 0}
+section.alt{background:var(--jungle2)}
+.lead{font-size:19px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.tbc{display:inline-block;background:var(--gold);color:#1d2a20;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;vertical-align:middle}
+
+/* timeline */
+.days{display:grid;gap:14px;margin-top:28px}
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.day.big{background:var(--jungle);color:#fff;border-color:var(--jungle)}
+.day.big .when{color:var(--gold)}
+.day .when{font-family:Marcellus,serif;font-size:22px;line-height:1.15}
+.day .when small{display:block;font-family:Figtree,sans-serif;font-size:14px;opacity:.75;margin-top:4px}
+.day p{margin:0}
+.day ul{margin:8px 0 0;padding-left:20px}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+.week{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:28px;padding:28px;border-radius:16px;background:var(--jungle2);border:2px solid var(--gold)}
+.week p{margin:.5em 0 0}
+.plan{display:grid;gap:12px;align-content:center}
+.plan div{background:var(--card);border-radius:12px;padding:14px 18px;border:1px solid var(--line)}
+.plan strong{display:block;font-family:Marcellus,serif;font-weight:400;font-size:24px;color:light-dark(#1d3a2b,var(--gold))}
+.plan span{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.week{grid-template-columns:minmax(0,1fr);padding:20px}}
+.price{margin:16px 0 8px;padding:14px 16px;border-radius:12px;background:var(--jungle2)}
+.price strong{display:block;font-size:15px;margin-bottom:6px}
+.price div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.price b{color:light-dark(#1d3a2b,var(--gold))}
+/* booking steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.step .by{font-weight:700;color:light-dark(#9a6b00,var(--gold));font-size:15px;margin:0 0 4px}
+.step p{margin:.3em 0 0}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.box.feature{border:2px solid var(--gold)}
+.tag{font-family:Figtree,sans-serif;font-size:15px;font-weight:700;background:var(--gold);color:#1d2a20;padding:6px 14px;border-radius:999px;display:inline-block;margin:6px 0 10px;overflow-wrap:anywhere}
+.email{font-weight:700;overflow-wrap:anywhere}
+
+/* drive bars */
+.bars{margin-top:22px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:14px;align-items:center}
+.bar .track{background:light-dark(#e3e9e4,#223428);border-radius:8px;height:34px;position:relative}
+.bar .fill{height:100%;border-radius:8px;background:var(--jungle);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+:root[data-theme=dark] .bar .fill{background:#3f6e53}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar .fill{background:#3f6e53}}
+.bar .fill.warn{background:#b8862a}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.clean li:last-child{border-bottom:0}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
+.thing{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.thing .dist{font-size:14px;color:var(--soft);margin:0 0 6px}
+.thing p{margin:0}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details summary{cursor:pointer;font-weight:700;font-size:18px;list-style-position:outside;min-height:28px}
+details p{margin:.6em 0 0}
+
+/* rsvp */
+#rsvp{background:var(--jungle);color:#fff;color-scheme:dark}
+#rsvp .lead{color:#d7e2da}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px;max-width:900px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;min-height:46px}
+select option{color:#111}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.full{grid-column:1/-1}
+button{font:700 16px Figtree,sans-serif;background:var(--gold);color:#1d2a20;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;min-height:48px;justify-self:start}
+#out{display:none;margin-top:22px;max-width:900px;background:#ffffff14;border:1px solid #ffffff40;border-radius:14px;padding:20px}
+#out pre{white-space:pre-wrap;font:15px/1.5 Figtree,sans-serif;margin:0 0 14px}
+
+footer{background:#13261b;color:#cfd9d1;padding:36px 0;font-size:15px}
+footer p{margin:.3em 0}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+<b>R &amp; Y</b>
+<a href="#schedule">Schedule</a><a href="#week">Join us early</a><a href="#book">What to book</a><a href="#stay">Where to stay</a><a href="#travel">Getting there</a><a href="#entry">Entry rules</a><a href="#dress">Dress &amp; weather</a><a href="#kids">Kids</a><a href="#explore">Things to do</a><a href="#faq">FAQ</a><a href="#rsvp">RSVP</a>
+</div></nav>
+
+<header class="hero">
+<div class="wrap">
+<div>
+<p class="date">Friday 30 July 2027</p>
+<h1>Robbie &amp; Yulia</h1>
+<p class="place">are getting married at Maya Ubud Resort, in the jungle hills of Ubud, Bali. We would love you to be there.</p>
+<a class="cta" href="#book">What to book, and when</a><a class="cta ghost" href="https://forms.gle/FrQnPDoniaNrzs1HA" target="_blank" rel="noopener">RSVP</a>
+<div class="count" id="count">
+<div><strong id="cd-days">–</strong>days to go</div>
+<div><strong>28 Feb</strong>book flights and rooms by</div>
+<div><strong>29 Jul</strong>be in Ubud by</div>
+</div>
+</div>
+<svg viewBox="0 0 640 470" role="img" aria-label="Illustration of Ubud rice terraces at sunset with palm trees and a Balinese temple gate">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c35a"/><stop offset=".55" stop-color="#f0995a"/><stop offset="1" stop-color="#d9714f"/></linearGradient>
+</defs>
+<rect x="20" y="10" width="600" height="460" rx="300" ry="300" fill="url(#sky)"/>
+<circle cx="380" cy="190" r="62" fill="#fff1c9"/>
+<path d="M20 250 Q140 200 250 235 T470 220 T620 240 V470 H20Z" fill="#5b7f4f"/>
+<path d="M20 290 Q160 250 300 280 T620 270 V470 H20Z" fill="#46703f"/>
+<path d="M20 330 Q170 300 320 325 T620 315 V470 H20Z" fill="#7aa35b"/>
+<path d="M20 330 Q170 300 320 325 T620 315" fill="none" stroke="#b9d68a" stroke-width="3"/>
+<path d="M20 372 Q180 345 330 368 T620 360 V470 H20Z" fill="#3d6636"/>
+<path d="M20 372 Q180 345 330 368 T620 360" fill="none" stroke="#9fc576" stroke-width="3"/>
+<path d="M20 412 Q190 392 340 410 T620 402 V470 H20Z" fill="#2c4f2c"/>
+<path d="M20 412 Q190 392 340 410 T620 402" fill="none" stroke="#86b062" stroke-width="3"/>
+<!-- candi bentar split gate -->
+<g transform="translate(250 205)" fill="#7a4a35">
+<path d="M0 120 L8 60 L4 60 L12 30 L8 30 L18 0 L30 0 L30 120Z"/>
+<path d="M90 120 L82 60 L86 60 L78 30 L82 30 L72 0 L60 0 L60 120Z"/>
+<rect x="-6" y="118" width="102" height="10" fill="#5e3828"/>
+</g>
+<!-- palms -->
+<g stroke="#1d3a2b" stroke-linecap="round" fill="none">
+<path d="M120 420 Q110 300 140 190" stroke-width="9"/>
+<path d="M140 190 q-50 -10 -80 30 M140 190 q-40 -40 -90 -30 M140 190 q10 -50 -20 -80 M140 190 q50 -30 90 -10 M140 190 q50 10 70 50" stroke-width="7"/>
+<path d="M530 430 Q545 320 515 230" stroke-width="8"/>
+<path d="M515 230 q-50 -5 -75 35 M515 230 q-35 -40 -85 -30 M515 230 q15 -45 -10 -75 M515 230 q50 -25 85 0 M515 230 q45 15 60 55" stroke-width="6"/>
+</g>
+<!-- frangipani -->
+<g transform="translate(470 120)">
+<g fill="#fff"><ellipse cx="0" cy="-12" rx="7" ry="13"/><ellipse cx="11" cy="-4" rx="7" ry="13" transform="rotate(72 11 -4)"/><ellipse cx="7" cy="10" rx="7" ry="13" transform="rotate(144 7 10)"/><ellipse cx="-7" cy="10" rx="7" ry="13" transform="rotate(216 -7 10)"/><ellipse cx="-11" cy="-4" rx="7" ry="13" transform="rotate(288 -11 -4)"/></g>
+<circle r="5" fill="#f2c14e"/>
+</g>
+</svg>
+</div>
+</header>
+
+<section id="schedule">
+<div class="wrap">
+<h2>The schedule</h2>
+<p class="lead">Please plan to be in Ubud by the afternoon of Thursday 29 July, and to fly home no earlier than Saturday 31 July. You’re also very welcome to come earlier and spend the week with us in Jimbaran.</p>
+<div class="days">
+<div class="day"><div class="when">22 to 28 Jul<small>optional</small></div><p>We'll be in Jimbaran with our families. Come and join us, or arrive early for a holiday of your own. <a href="#week">See below</a>.</p></div>
+<div class="day"><div class="when">Thu 29 Jul<small>arrival day</small></div><p>Arrive in Ubud and check in. Allow 1.5 to 2 hours from the airport, more in the evening rush. If we plan a welcome drink that evening, we'll share the details nearer the time.</p></div>
+<div class="day big"><div class="when">Fri 30 Jul<small>the wedding</small></div><div><p>Wedding day at Maya Ubud Resort. <span class="tbc">Times to be confirmed</span></p>
+<ul><li>Ceremony at the resort's Ceremonial Plaza</li><li>Cocktails, then dinner and celebrations on the Tree Bar Terrace</li></ul></div></div>
+<div class="day"><div class="when">Sat 31 Jul<small>rest day</small></div><p>Sleep in, swim, recover. This is the earliest day we'd suggest flying home. Allow 2 to 2.5 hours to get from Ubud to the airport.</p></div>
+<div class="day"><div class="when">Sun 1 Aug<small>farewell</small></div><p>A comfortable day to head home or carry on travelling.</p></div>
+<div class="week" id="week">
+<div><h3>Spend the week with us</h3>
+<p>We'll be in Bali from Thursday 22 July, staying with our families near the beach in <strong>Jimbaran</strong>, on the south coast 20 minutes from the airport. On Thursday 29 July we all move up to Ubud for the wedding and stay until Sunday 1 August.</p>
+<p>If you'd like to spend more time with us, book somewhere in or near Jimbaran for any of those days and we'll meet up for beach days, sunsets and seafood dinners. Or make a holiday of your own anywhere in Bali and join us in Ubud on the 29th. Let us know your plans when you RSVP.</p></div>
+<div class="plan">
+<div><strong>22–29 Jul</strong><span>Jimbaran, south coast</span></div>
+<div><strong>29 Jul–1 Aug</strong><span>Ubud, for the wedding</span></div>
+<div><strong>30 Jul</strong><span>The wedding at Maya Ubud</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="book" class="alt">
+<div class="wrap">
+<h2>What to book, and when</h2>
+<p class="lead">Late July is peak season in Bali and the middle of the European school holidays. Flights and rooms fill up and get pricier, so please book by the end of February 2027.</p>
+<div class="steps">
+<div class="step"><p class="by">By end of Feb 2027</p><h3>Flights</h3><p>Fly into Bali Ngurah Rai International Airport (DPS), Denpasar. Arrive no later than the morning of Thu 29 July and leave on Sat 31 July or later.</p></div>
+<div class="step"><p class="by">By end of Feb 2027</p><h3>Somewhere to stay</h3><p>At Maya Ubud with our guest rate, or anywhere nearby in Ubud, for at least the nights of 29 and 30 July. <a href="#stay">See where to stay</a>.</p></div>
+<div class="step"><p class="by">When you book flights</p><h3>Travel insurance</h3><p>Strongly recommended, especially as Maya's guest-rate rooms are non-refundable.</p></div>
+<div class="step"><p class="by">2 to 4 weeks before</p><h3>Airport transfer</h3><p>Pre-book a private car from the airport to Ubud through your hotel or a transfer company.</p></div>
+<div class="step"><p class="by">1 to 2 weeks before</p><h3>e-Visa and Bali levy</h3><p>Buy your visa on arrival and pay the tourism levy online. <a href="#entry">See entry rules</a>.</p></div>
+<div class="step"><p class="by">72 hours before you fly</p><h3>Arrival card</h3><p>Submit the free All Indonesia arrival card online. You'll get a QR code by email.</p></div>
+</div>
+</div>
+</section>
+
+<section id="stay">
+<div class="wrap">
+<h2>Where to stay</h2>
+<p class="lead">Staying in Ubud for the nights of 29 and 30 July means no long drive on the wedding day.</p>
+<div class="two">
+<div class="box feature">
+<h3>Maya Ubud Resort</h3>
+<p>The wedding venue itself: villas and rooms set over a river valley, with a riverside spa and pools. Maya is offering our guests a special wedding rate.</p>
+<p><strong>To book:</strong> email Rio Krishna, Weddings Sales Manager, at <span class="email">sales.weddings@mayaresorts.com</span>. Give your dates and room preference, and quote:</p>
+<span class="tag">#Robert&amp;YuliaWedding</span>
+<p class="note">Guest-rate rooms are paid in full when booked and can't be cancelled, so travel insurance is a good idea.</p>
+</div>
+<div class="box">
+<h3>Elsewhere in Ubud</h3>
+<p>Ubud has everything from simple guesthouses to private pool villas. Anywhere close to Maya Ubud (Jalan Gunung Sari, Peliatan) keeps the wedding-night journey short.</p>
+<ul class="clean">
+<li><strong>Peliatan and east Ubud:</strong> closest to the venue, quieter, good villas.</li>
+<li><strong>Central Ubud:</strong> walkable to cafés, the market and the palace, about 10 to 15 minutes by car.</li>
+<li><strong>Further out (Tegallalang, Sayan):</strong> beautiful views, but 25 to 40 minutes away. Plan a car for the wedding night.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="travel" class="alt">
+<div class="wrap">
+<h2>Flights and getting around</h2>
+<p class="lead">Everyone arrives at Bali's airport (DPS). Ubud is about 40 km inland, and journey times depend mostly on traffic. Avoid arriving in Ubud during the evening rush if you can.</p>
+<div class="two" style="margin-bottom:34px">
+<div class="box"><h3>Flying from the UK</h3>
+<p>There are no direct flights, so expect one stop and about 18 to 22 hours door to gate. The best-connected options from London (Heathrow or Gatwick), and often from Manchester and Birmingham too:</p>
+<ul class="clean">
+<li><strong>Qatar Airways via Doha:</strong> daily, about 21 hours in total.</li>
+<li><strong>Emirates via Dubai:</strong> daily, with two nonstop Dubai to Bali flights a day. A good choice if you'd like to stop over in Dubai.</li>
+<li><strong>Singapore Airlines via Singapore:</strong> frequent connections through Changi, one of the best airports to change in.</li>
+<li><strong>Etihad via Abu Dhabi</strong> and <strong>Malaysia Airlines via Kuala Lumpur:</strong> worth comparing on price.</li>
+</ul>
+<div class="price"><strong>Price guide, economy return from Heathrow</strong>
+<div><span>Emirates via Dubai</span><b>from £1,312</b></div>
+<div><span>Singapore Airlines via Singapore</span><b>from £1,380</b></div>
+<div><span>Qatar Airways via Doha</span><b>from £1,417</b></div>
+</div>
+<p class="note">Late July is peak season, so book early. Leave London on 27 or 28 July to arrive by 29 July with time to rest.</p></div>
+<div class="box"><h3>Flying from Dubai</h3>
+<p><strong>Emirates flies nonstop from Dubai (DXB) to Bali about twice a day</strong>, in roughly 9 hours 20 minutes on an A380 or 777.</p>
+<ul class="clean">
+<li><strong>Arrive by 29 July:</strong> fly on 27 or 28 July so you land with time to rest. Bali is 4 hours ahead of Dubai.</li>
+<li><strong>One-stop alternatives:</strong> Qatar Airways via Doha, or Singapore Airlines via Singapore, can sometimes be cheaper.</li>
+</ul>
+<div class="price"><strong>Price guide, economy return from Dubai</strong>
+<div><span>Emirates nonstop (about 9 hr 20 min)</span><b>from AED 4,170</b></div>
+<div><span>Qatar Airways via Doha</span><b>from AED 4,330</b></div>
+</div>
+<p class="note">Prices checked on Google Flights in December 2026 for 27/28 July to 1/2 August 2027. They rise as the date gets closer, so book early. Flight times and schedules change, so check with the airline when you book.</p></div>
+</div>
+<div class="bars" id="bars"></div>
+<p class="note">Times are typical journeys by private car. A taxi from the airport to Ubud costs about IDR 350,000 to 400,000; a private transfer from the south coast is about USD 35 to 41 per car.</p>
+<div class="two">
+<div class="box"><h3>Getting around Ubud</h3><p>Grab and Gojek (ride-hailing apps) work well in Ubud for cars and scooter taxis. Hotels can arrange a driver for a half or full day, usually USD 45 to 80, which is the easiest way to sightsee.</p></div>
+<div class="box"><h3>On the wedding night</h3><p>If you're staying outside Maya, please arrange a car back after the reception, or ask your hotel to book one. We'll let you know if we organise a shared shuttle.</p></div>
+</div>
+</div>
+</section>
+
+<section id="entry">
+<div class="wrap">
+<h2>Entry rules for Indonesia</h2>
+<p class="lead">Most guests from the UK, the EU and the UAE can use Indonesia's visa on arrival. Rules change often, so please check them for your own passport before you travel.</p>
+<div class="steps">
+<div class="step"><h3>Passport</h3><p>Valid for at least 6 months after you arrive, with 2 blank pages.</p></div>
+<div class="step"><h3>e-Visa on arrival</h3><p>IDR 500,000 per person (about USD 30) plus fees, for stays of up to 30 days. Buy it in advance on the official site, <a href="https://evisa.imigrasi.go.id">evisa.imigrasi.go.id</a>, or at the airport. Check the price nearer the time.</p></div>
+<div class="step"><h3>Bali tourism levy</h3><p>IDR 150,000 per person, children included. Pay online before you travel or on arrival.</p></div>
+<div class="step"><h3>All Indonesia arrival card</h3><p>Free and required for everyone. Submit it online within 72 hours before departure.</p></div>
+</div>
+<p class="note">Only use the official government sites; lookalike sites charge extra fees. Source: Indonesian immigration rules as reported in 2026.</p>
+</div>
+</section>
+
+<section id="dress" class="alt">
+<div class="wrap">
+<h2>Dress code and weather</h2>
+<div class="two">
+<div class="box"><h3>Garden formal <span class="tbc">to confirm</span></h3><p>Think light, breathable fabrics: linen suits or shirts with trousers, flowing dresses or jumpsuits. The ceremony is outdoors on stone and lawn, so block heels or smart flats work best. Bring a light layer or shawl for the evening.</p></div>
+<div class="box"><h3>Late July in Ubud</h3><p>It's the dry season: sunny days around 27 to 30 °C, and cooler evenings around 20 to 22 °C, as Ubud sits in the hills. Pack sun cream, a hat and insect repellent. A covered-shoulder outfit and a sarong are handy for temple visits.</p></div>
+</div>
+</div>
+</section>
+
+<section id="kids">
+<div class="wrap">
+<h2>Bringing the kids</h2>
+<p class="lead">Children are very welcome, and lots of little ones are coming.</p>
+<div class="grid3">
+<div class="thing"><h3>Travel</h3><p>Every child needs their own passport, visa on arrival and arrival card, and pays the Bali levy. Book car seats with your transfer in advance; they aren't standard in Bali.</p></div>
+<div class="thing"><h3>Health</h3><p>Drink bottled or filtered water only, use repellent at dusk, and check with your GP about routine travel vaccinations a couple of months before.</p></div>
+<div class="thing"><h3>Fun in Ubud</h3><p>The Sacred Monkey Forest (hold on to snacks and sunglasses), rice terrace walks, Balinese dance shows, and plenty of hotel pools.</p></div>
+</div>
+<p class="note">If you'd like a babysitter on the wedding evening, ask your hotel early, as they book up in peak season.</p>
+</div>
+</section>
+
+<section id="explore" class="alt">
+<div class="wrap">
+<h2>Things to do in Bali</h2>
+<p class="lead">If you're making a trip of it, here are a few favourites, near Ubud and beyond.</p>
+<div class="grid3" id="things"></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<h2>Questions</h2>
+<div style="max-width:820px;margin-top:20px">
+<details><summary>When should I arrive and leave?</summary><p>Be in Ubud by the afternoon of Thursday 29 July and leave no earlier than Saturday 31 July.</p></details>
+<details><summary>Can we come early and spend time with you?</summary><p>Yes, please! We'll be in Jimbaran from 22 to 29 July. Stay nearby and join us for a few beach days. See <a href="#week">Spend the week with us</a>.</p></details>
+<details><summary>What time does the wedding start?</summary><p>We're finalising the timings with the venue and will update this page and send them to everyone.</p></details>
+<details><summary>Do I have to stay at Maya Ubud?</summary><p>Not at all. Maya's guest rate is there if you want it, but any place in Ubud works. Just plan how you'll get back on the wedding night.</p></details>
+<details><summary>How do I get the Maya guest rate?</summary><p>Email Rio Krishna at sales.weddings@mayaresorts.com with your dates and quote #Robert&amp;YuliaWedding.</p></details>
+<details><summary>Do I need a visa?</summary><p>Most visitors from the UK, EU and UAE can buy an e-visa on arrival online. See <a href="#entry">Entry rules</a> and check for your own passport.</p></details>
+<details><summary>Can I bring my children?</summary><p>Yes, children are very welcome. See <a href="#kids">Bringing the kids</a>.</p></details>
+<details><summary>Is there a gift list?</summary><p>Your coming all this way is the best present. We'll share details about gifts nearer the time.</p></details>
+<details><summary>What currency do I need?</summary><p>Indonesian rupiah (IDR). Cards work at hotels and restaurants, but carry some cash for drivers, markets and small shops.</p></details>
+<details><summary>How will we hear about updates?</summary><p>We'll keep this page up to date and set up a WhatsApp group for last-minute news.</p></details>
+</div>
+</div>
+</section>
+
+<section id="rsvp">
+<div class="wrap">
+<h2>RSVP</h2>
+<p class="lead">Please let us know if you can come, and tell us about dietary needs, kids and your travel plans. It takes about two minutes. Please reply by the date on your invitation.</p>
+<p style="margin-top:26px"><a class="cta" href="https://forms.gle/FrQnPDoniaNrzs1HA" target="_blank" rel="noopener">RSVP now</a></p>
+<p class="note" style="color:#d7e2da">The form opens in a new tab: forms.gle/FrQnPDoniaNrzs1HA</p>
+</div>
+</section>
+
+<footer><div class="wrap">
+<p><strong>Robbie &amp; Yulia</strong> · Maya Ubud Resort, Bali · 30 July 2027</p>
+<p>#Robert&amp;YuliaWedding</p>
+</div></footer>
+
+<script>
+{
+const drives=[
+ ["Airport to south coast",25,"20–30 min"],
+ ["South coast to Ubud, early morning",65,"55–70 min"],
+ ["Airport to Ubud",105,"1.5–2 hours"],
+ ["Ubud to airport (allow)",135,"2–2.5 hours"],
+ ["South coast to Ubud, evening rush",160,"2–2.7 hours+",1]
+];
+const max=170;
+document.getElementById('bars').innerHTML=drives.map(([l,m,t,w])=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill${w?' warn':''}" style="width:${Math.max(m/max*100,22)}%">${t}</div></div></div>`).join('');
+
+const things=[
+ ["Tegallalang rice terraces","20 min north of Ubud","Walk the emerald terraces early, before the crowds and the heat."],
+ ["Sacred Monkey Forest","Central Ubud","Temples and banyan trees full of long-tailed macaques."],
+ ["Campuhan Ridge walk","Central Ubud","An easy ridge-top walk through grass and palms, best at sunrise."],
+ ["Tirta Empul water temple","30 min from Ubud","Join locals in the holy spring purification pools."],
+ ["Ubud Palace and market","Central Ubud","Crafts, sarongs and coffee by day; Legong dance at the palace by night."],
+ ["Tegenungan and Tibumana waterfalls","20–30 min from Ubud","Jungle waterfalls with swimming spots."],
+ ["Balinese cooking class","Around Ubud","Market tour, then cook a feast. Great with kids."],
+ ["Uluwatu clifftop temple","South coast","Sunset over the ocean and the Kecak fire dance."],
+ ["Jimbaran Bay seafood","South coast","Grilled seafood on the sand as the sun goes down."],
+ ["Nusa Penida day trip","Boat from Sanur","Dramatic cliffs, Kelingking beach and manta ray snorkelling."]
+];
+document.getElementById('things').innerHTML=things.map(([n,d,t])=>`<div class="thing"><h3>${n}</h3><p class="dist">${d}</p><p>${t}</p></div>`).join('');
+
+const wed=new Date(2027,6,30);
+const now=new Date();now.setHours(0,0,0,0);
+const days=Math.round((wed-now)/864e5);
+document.getElementById('cd-days').textContent=days>0?days:'Today';
+
+}
+</script>
+</body>
+</html>
