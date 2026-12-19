@@ -30,12 +30,20 @@ a{color:inherit}
 p{max-width:68ch}
 
 /* nav */
-nav{background:var(--jungle);color:#fff;position:relative;z-index:5}
-@media(min-width:900px){nav{position:sticky;top:0}}
-nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;padding-block:6px}
-nav b{font-family:Marcellus,serif;font-weight:400;font-size:20px;margin-right:14px;white-space:nowrap}
-nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;opacity:.9}
-nav a:hover,nav a:focus-visible{background:#ffffff1f;opacity:1}
+nav{background:var(--jungle);color:#fff;position:sticky;top:0;z-index:20}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+nav b{font-family:Marcellus,serif;font-weight:400;font-size:22px;white-space:nowrap}
+nav b a{text-decoration:none}
+nav .right{display:flex;gap:8px;align-items:center}
+nav .rs{background:var(--gold);color:#1d2a20;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:15px}
+#mbtn{display:flex;align-items:center;gap:8px;background:transparent;color:#fff;border:2px solid #ffffff70;border-radius:999px;padding:8px 16px;min-height:44px;font:600 15px Figtree,sans-serif;cursor:pointer}
+#mbtn i{display:grid;gap:4px;width:18px}#mbtn i span{height:2px;background:#fff;border-radius:2px;display:block;transition:transform .2s,opacity .2s}
+#mbtn[aria-expanded=true] i span:nth-child(1){transform:translateY(6px) rotate(45deg)}#mbtn[aria-expanded=true] i span:nth-child(2){opacity:0}#mbtn[aria-expanded=true] i span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#menu{position:absolute;right:max(20px,calc((100vw - 1240px)/2 + 20px));top:100%;width:min(320px,calc(100vw - 40px));background:var(--jungle);border-radius:0 0 16px 16px;padding:8px;box-shadow:0 16px 40px #0005;display:none}
+#menu.open{display:grid}
+#menu a{text-decoration:none;padding:12px 14px;border-radius:10px;font-size:16px;color:#fff}
+#menu a:hover,#menu a:focus-visible{background:#ffffff1f}
+@media(prefers-reduced-motion:reduce){#mbtn i span{transition:none}}
 
 /* hero */
 .hero{background:var(--jungle);color:#fff;position:relative;overflow:hidden}
@@ -135,12 +143,16 @@ footer p{margin:.3em 0}
 </head>
 <body>
 
-<nav aria-label="Sections"><div class="wrap">
-<b>R &amp; Y</b>
-<a href="#schedule">Schedule</a><a href="#week">Join us early</a><a href="#book">What to book</a><a href="#stay">Where to stay</a><a href="#travel">Getting there</a><a href="#entry">Entry rules</a><a href="#dress">Dress &amp; weather</a><a href="#kids">Kids</a><a href="#explore">Things to do</a><a href="#faq">FAQ</a><a href="#rsvp">RSVP</a>
+<nav aria-label="Main"><div class="wrap bar">
+<b><a href="#top">R &amp; Y</a></b>
+<div class="right"><a class="rs" href="https://forms.gle/FrQnPDoniaNrzs1HA" target="_blank" rel="noopener">RSVP</a>
+<button id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><span></span><span></span><span></span></i>Menu</button></div>
+</div>
+<div id="menu">
+<a href="#schedule">Schedule</a><a href="#week">Join us early</a><a href="#book">What to book</a><a href="#stay">Where to stay</a><a href="#travel">Flights and getting around</a><a href="#entry">Entry rules</a><a href="#dress">Dress code and weather</a><a href="#kids">Kids</a><a href="#explore">Things to do</a><a href="#faq">FAQ</a><a href="#rsvp">RSVP</a>
 </div></nav>
 
-<header class="hero">
+<header class="hero" id="top">
 <div class="wrap">
 <div>
 <p class="date">Friday 30 July 2027</p>
@@ -372,6 +384,12 @@ footer p{margin:.3em 0}
 
 <script>
 {
+const mb=document.getElementById('mbtn'),mn=document.getElementById('menu');
+const setM=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',e=>{e.stopPropagation();setM(!mn.classList.contains('open'))});
+mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))setM(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open')){setM(false);mb.focus()}});
 const drives=[
  ["Airport to south coast",25,"20–30 min"],
  ["South coast to Ubud, early morning",65,"55–70 min"],
